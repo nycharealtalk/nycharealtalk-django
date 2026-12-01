@@ -104,6 +104,12 @@ services:
     environment:
       DOMAIN: ${NYCHAREALTALK_DOMAIN}
       TILES_DOMAIN: ${NYCHAREALTALK_TILES_DOMAIN}
+    # Reload every 6h so certs renewed by the certbot service get picked up.
+    # Wraps the stock entrypoint so template processing still runs.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - while :; do sleep 6h; nginx -s reload; done & exec /docker-entrypoint.sh nginx -g 'daemon off;'
     depends_on:
       - web
       - tilestache
