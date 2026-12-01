@@ -68,7 +68,6 @@ To restore a production or staging dump into the Docker database::
 After restoring, re-run the TileStache views step above since they may not be
 included in the dump.
 
-
 Production deployment
 ---------------------
 
