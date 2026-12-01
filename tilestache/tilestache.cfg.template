@@ -27,7 +27,7 @@
             "database": "${DB_NAME}"
           },
           "queries": [
-            "SELECT id AS __id__, ST_Transform(centroid, 900913) AS __geometry__, commons_type, owner_id, priority, organizing FROM visible_centroids WHERE centroid is not null"
+            "SELECT id AS __id__, ST_Transform(centroid, 900913) AS __geometry__, commons_type, owner_id, priority, organizing, radpact_converted, radpact_planned, preservation_trust_voting_planned, preservation_trust_complete, private_infill_planned, private_infill_completed, section_8_pre_2014, demolition_proposed, demolition_completed, nycha_modernization_planned, nycha_modernization_complete, new_public_housing_built, new_public_housing_planned FROM visible_centroids WHERE centroid is not null"
           ]
         }
       }
@@ -62,7 +62,7 @@
             null,
             null,
             null,
-            "SELECT id AS __id__, ST_Transform(polygon, 900913) AS __geometry__, commons_type, owner_id, priority, organizing FROM visible_polygons WHERE polygon is not null"
+            "SELECT id AS __id__, ST_Transform(polygon, 900913) AS __geometry__, commons_type, owner_id, priority, organizing, radpact_converted, radpact_planned, preservation_trust_voting_planned, preservation_trust_complete, private_infill_planned, private_infill_completed, section_8_pre_2014, demolition_proposed, demolition_completed, nycha_modernization_planned, nycha_modernization_complete, new_public_housing_built, new_public_housing_planned FROM visible_polygons WHERE polygon is not null"
           ]
         }
       }
