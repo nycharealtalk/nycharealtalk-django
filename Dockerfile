@@ -1,3 +1,10 @@
+# TinyMCE (used by the FeinCMS rich-text editor in the admin) is served from
+# static/node_modules, which .dockerignore excludes. Install it here and copy
+# it into the image so collectstatic picks it up.
+FROM node:20-slim AS tinymce
+WORKDIR /build
+RUN npm install --no-save --no-package-lock tinymce@4.9.11
+
 FROM python:2.7-slim
 
 # python:2.7-slim is Debian Buster (EOL June 2024); repos moved to archive
@@ -39,6 +46,7 @@ RUN sed -i 's/from django.utils.importlib import import_module/from importlib im
     /usr/local/lib/python2.7/site-packages/appconf/utils.py
 
 COPY . .
+COPY --from=tinymce /build/node_modules/tinymce nycharealtalk/static/node_modules/tinymce
 
 WORKDIR /app/nycharealtalk
 
